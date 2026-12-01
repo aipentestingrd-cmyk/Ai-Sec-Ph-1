@@ -123,7 +123,7 @@ table {
   border: 0;
 }
 
-/* Momentary class added by theme-toggle.js during a manual theme switch.
+/* Momentary class added by site-chrome.js during a manual theme switch.
    Kept off by default so page load never shows a transition flash. */
 html.theme-transition,
 html.theme-transition * {

@@ -12,39 +12,21 @@
    don't fight over the same viewport widths.
    ========================================================================== */
 
-/* --- Bugfix: the desktop "Register Now" CTA was never actually hiding
-   on mobile. .navbar__cta { display: none; } lives near the top of
-   components.css (navbar section), but .btn / .btn-primary set
-   display: inline-flex further down the same file — same specificity
-   (0,1,0) each, so the later rule silently won regardless of the media
-   query. Fixed here with a two-class selector (0,2,0) that wins outright. --- */
-@media (max-width: 768px) {
-  .navbar__actions .navbar__cta {
-    display: none;
-  }
-}
-
-/* --- Bugfix (mirror of the above): the mobile-menu "Register Now" CTA
-   that navigation.js injects into #primary-nav was never actually
-   hiding at desktop widths, for the identical reason — its base
-   `.navbar__cta--mobile { display: none; }` rule in components.css
-   loses to the later `.btn { display: inline-flex; }` rule at equal
-   specificity. Result: two visible "Register Now" buttons side by
-   side at desktop widths. Confined to a min-width query so it doesn't
-   fight components.css's existing "show at <=768px" rule. --- */
-@media (min-width: 769px) {
-  .navbar__links .navbar__cta--mobile {
-    display: none;
-  }
-}
-
-/* --- Item 4: navbar logo truncates gracefully — wordmark hides on very
-   small screens, just the mark stays. Requires the wordmark to be
-   wrapped in a span (added to all 4 pages) since CSS can't target a
-   bare text node. --- */
-@media (max-width: 360px) {
-  .navbar__wordmark {
-    display: none;
+/* --- Item 8: login page's "Remember me / Forgot password" row used an
+   inline `display:flex; justify-content:space-between` with no wrap.
+   The label text ("Remember me on this device") plus the "Forgot
+   password?" link don't fit side by side once the card narrows past
+   roughly 340px of usable width, causing horizontal overflow/clipping
+   inside the auth card on small phones. Stacked instead below 480px,
+   matching how the rest of the auth forms already behave at that
+   width. Requires the inline style on that row in login.html to be
+   swapped for the `.auth-form__row` class so an external rule can
+   target it (inline styles can't be overridden without !important). --- */
+@media (max-width: 480px) {
+  .auth-form__row {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: var(--space-sm);
   }
 }
 
@@ -79,29 +61,6 @@
 @media (min-width: 769px) and (max-width: 1024px) {
   .grid-3 {
     grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-/* --- Item 5: footer columns stack going into tablet/mobile. Measured
-   bug — footer__grid's fixed "2fr 1fr 1fr 1.5fr" never collapsed,
-   causing the Community and Newsletter columns to render off-screen
-   (314px of horizontal overflow on every page at 375px). Social icons
-   already stay in a single row with no changes needed (4 small icons,
-   no wrap set, never overflow). --- */
-@media (max-width: 1024px) {
-  .footer__grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 768px) {
-  .footer__grid {
-    grid-template-columns: 1fr;
-  }
-
-  .footer__bottom {
-    flex-direction: column;
-    align-items: flex-start;
   }
 }
 

@@ -1,0 +1,67 @@
+/* About page — professional layer: one accent (brand purple), solid type, quiet surfaces, hairline borders.
+   Loads after about-creative.css. Remove the <link> to revert. */
+:root{--a-border:color-mix(in srgb,var(--text) 14%,transparent);--a-panel:color-mix(in srgb,var(--card,#26264a) 70%,transparent)}
+
+/* Hero: calm, one soft glow, solid headline, no underline */
+.hero{background:radial-gradient(55% 70% at 8% 0%,rgba(153,48,246,.30),transparent 70%)}
+.hero .kicker{display:inline-flex;align-items:center;gap:10px;padding:6px 14px;border:1px solid var(--a-border);border-radius:999px;background:var(--a-panel);font-size:.78rem;letter-spacing:.08em;margin-bottom:22px}
+.hero .kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.hero .page-title{font-weight:700;letter-spacing:-.035em;color:var(--text)}
+.redact::before,.redact::after{display:none}
+
+/* Stats: one bar, three cells, dividers */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;max-width:none;padding:0;border:1px solid var(--a-border);border-radius:20px;background:var(--a-panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:hidden}
+.facts div{padding:26px 30px;border-left:1px solid var(--a-border)}
+.facts div:first-child{border-left:0}
+.facts dt{color:var(--text);font-weight:700}
+.facts dd{margin-top:8px;max-width:none;font-size:.92rem}
+
+/* Tagline band: slow scrolling single phrase */
+.marquee{border-block:1px solid var(--a-border);padding:clamp(14px,2.4vw,24px) 0}
+.marquee div{animation-duration:45s}
+.marquee span{font-weight:700;letter-spacing:-.02em;font-size:clamp(1.4rem,3.2vw,2.4rem);color:var(--text);-webkit-text-stroke:0}
+.marquee span:nth-child(even){color:var(--accent)}
+.marquee span::after{content:"\2726";margin-left:1.2em;color:var(--accent-2);font-size:.6em;vertical-align:.2em}
+
+/* Vision / Mission: two even panels, accent bar on top */
+.grid-2 > .feature-card{border:1px solid var(--a-border);border-top:3px solid var(--accent);border-radius:18px;background:var(--a-panel);padding:clamp(24px,3.2vw,40px)}
+.grid-2 > .feature-card::after{display:none}
+.grid-2 > .feature-card:hover{border-color:var(--a-border);border-top-color:var(--accent)}
+.feature-card h3{font-size:clamp(1.5rem,2.6vw,2.1rem)}
+.feature-card p{font-size:1.04rem}
+
+/* People */
+.team-group__title{font-size:clamp(1.2rem,2vw,1.6rem)}
+.team-group__rule{background:var(--a-border);height:1px}
+.team-card{border:1px solid var(--a-border);border-radius:14px;transition:box-shadow .3s,border-color .3s}
+.team-card:hover{border-color:var(--accent);box-shadow:0 14px 34px -16px rgba(153,48,246,.6)}
+.team-card__body{background:linear-gradient(to top,rgba(14,10,28,.94) 22%,transparent)}
+.spotlight-card{border:1px solid var(--a-border);border-left:4px solid var(--accent);border-radius:18px;background:var(--a-panel)}
+.spotlight-card::after{display:none}
+.spotlight-card__body h3{font-size:clamp(1.6rem,3.4vw,2.6rem)}
+
+/* Timeline + CTA */
+.timeline-card{border:1px solid var(--a-border);background:var(--a-panel)}
+.timeline-card::before{box-shadow:0 0 0 4px rgba(153,48,246,.22)}
+.cta-band{border:1px solid var(--a-border);background:radial-gradient(80% 140% at 0% 0%,rgba(153,48,246,.32),transparent 65%),var(--bg-tint)}
+
+@media(max-width:700px){.facts{grid-template-columns:1fr}.facts div{border-left:0;border-top:1px solid var(--a-border)}.facts div:first-child{border-top:0}}
+@media(prefers-reduced-motion:reduce){.team-card{transition:none}}
+
+/* Chapter tabs */
+.chapter-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:fit-content;max-width:100%;margin:0 auto clamp(28px,5vh,48px);padding:5px;border:1px solid var(--a-border);border-radius:999px;background:var(--a-panel)}
+.chapter-tab{font:600 .95rem Inter,sans-serif;color:var(--text-muted);background:none;border:0;border-radius:999px;padding:10px 22px;cursor:pointer;transition:background .2s,color .2s}
+.chapter-tab:hover{color:var(--text)}
+.chapter-tab.is-active{background:var(--accent);color:#fff}
+.chapter-tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chapter-panel[hidden]{display:none}
+.team-card--tba{border-style:dashed;background:var(--a-panel)}
+.team-card--tba .team-card__initials{font-size:1.6rem;color:var(--text-muted)}
+.team-card--tba .team-card__body{background:none}
+.team-card--tba .team-card__body h3{color:var(--text-muted)}
+.team-card--tba .badge{background:var(--a-panel);color:var(--text-muted);border-color:var(--a-border)}
+.kicker{font-family:var(--font-heading)!important;font-weight:600}
+.spotlight-card + .spotlight-card{margin-top:20px}
+/* Pune chapter: purple left accent border on every team card (matches the Founder & Director card) */
+#chapter-pune .team-card,#chapter-pune .spotlight-card{border-left:4px solid var(--accent)}
+#chapter-pune .team-card--tba{border-left-color:#e9d5ff}
