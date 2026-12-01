@@ -1,0 +1,95 @@
+/* ==========================================================================
+   Explore page polish — Bangalore past events (scoped to main.explore-neat)
+   Goal: calm hierarchy, equal-size cards, tidy photo grid, no clipped bits.
+   Loaded after chapter-pages.css / chapter-extra.css.
+   ========================================================================== */
+main.explore-neat { --g: clamp(14px, 1.6vw, 24px); }
+
+/* ---- Hero: fewer moving parts, one clear action ------------------------- */
+.explore-neat .chapter-hero { padding: clamp(2rem, 6vh, 3.5rem) 0 clamp(2rem, 5vh, 3rem); }
+.explore-neat .chapter-hero__inner { gap: 1.1rem; }
+.explore-neat .chapter-hero__lead { max-width: 54ch; }
+.explore-neat .cp-ticker, .explore-neat .cp-cue { display: none; }
+.explore-neat .chapter-hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.4rem; margin-top: .4rem; }
+.explore-neat .chapter-hero__note { font-family: var(--font-body); font-size: var(--fs-small); color: var(--color-text-secondary); }
+.explore-neat .chapter-hero__note b { color: var(--color-text); font-weight: 600; }
+
+/* host strip: quieter */
+.explore-neat .cp-marquee { font-size: .66rem; }
+.explore-neat .cp-marquee__track { animation-duration: 70s; }
+
+/* ---- Month block rhythm ------------------------------------------------- */
+.explore-neat .month-block { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.explore-neat .month-block__ghost {
+  right: var(--wide-gutter, 2rem); top: 1.2rem; font-size: clamp(3.5rem, 9vw, 7rem);
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--brand-primary) 18%, transparent);
+}
+.explore-neat .month-block__header { margin-bottom: clamp(1.4rem, 3vw, 2.2rem); }
+.explore-neat .event-group { margin-top: clamp(2rem, 4.5vw, 3.2rem); }
+.explore-neat .event-group__header { margin-bottom: 1.1rem; }
+
+/* cover photo: shown at its own natural ratio, fills the card edge to edge (no bars, no blur) */
+.explore-neat .month-block .container > article.card { margin-bottom: 0 !important; overflow: hidden; border-radius: var(--radius-lg); }
+.explore-neat .month-block .container > article.card > .card__image { display: block; width: 100%; height: auto; max-height: none; object-fit: cover; }
+
+/* ---- People: ONE full-width row, equal-size cards, any count (2-6), no side gaps ---- */
+.explore-neat .event-group .grid:not(.highlights-grid) { display: flex; flex-wrap: nowrap; align-items: stretch; gap: var(--g); }
+.explore-neat .event-group .grid:not(.highlights-grid) > .speaker-card { flex: 1 1 0; min-width: 0; }
+.explore-neat .speaker-card { min-width: 0; padding: clamp(1.1rem, 1.8vw, 1.6rem) 1rem; }
+.explore-neat .speaker-card .card__body { display: flex; flex-direction: column; align-items: center; gap: .55rem; height: 100%; }
+.explore-neat .speaker-card .card__title { font-size: 1.02rem; line-height: 1.25; text-align: center; margin: 0; overflow-wrap: anywhere; }
+.explore-neat .speaker-card .card__text { margin: 0; }
+.explore-neat .speaker-card .talk { margin-top: auto; padding-top: .35rem; text-align: center; }
+/* tablet: stay in one row, just compact the cards */
+@media (max-width: 1023px) {
+  .explore-neat { --g: 10px; }
+  .explore-neat .speaker-card { padding: 1rem .5rem; }
+  .explore-neat .speaker-card .card__title { font-size: .85rem; }
+  .explore-neat .speaker-card .speaker-card__avatar { width: 64px; height: 64px; }
+  .explore-neat .speaker-card .talk { font-size: .75rem; }
+}
+/* phones: 2 columns; a lone last card spans the full width so no empty slot is left */
+@media (max-width: 639px) {
+  .explore-neat .event-group .grid:not(.highlights-grid) { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .explore-neat .event-group .grid:not(.highlights-grid) > .speaker-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+/* ---- Photos: every tile the SAME size, one tidy row; photo fills the tile. Tile shape = the photos' typical shape (set by explore-neat.js) so almost nothing is cropped ---- */
+.explore-neat .highlights-grid {
+  display: flex; flex-wrap: wrap; gap: var(--g); columns: auto; align-items: flex-start; align-content: flex-start;
+}
+/* every photo keeps its OWN shape (--r = width/height, set by explore-neat.js): the full image shows, nothing cropped, no empty bars.
+   Cards in a row share one height because their width grows in proportion to the ratio. */
+.explore-neat .highlight-card {
+  display: block; position: relative; margin: 0; padding: 0;
+  flex: var(--r, 1) 1 calc(var(--r, 1) * 220px); min-width: 0; max-width: calc(var(--r, 1) * 420px);
+  aspect-ratio: var(--r, 4 / 3); height: auto; min-height: 0;
+  border-radius: var(--radius-lg); overflow: hidden; background: color-mix(in srgb, var(--color-surface) 80%, transparent);
+}
+.explore-neat .highlight-card .highlight-photo {
+  display: block; position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; max-height: none;
+  object-fit: cover; object-position: center;
+}
+.explore-neat .highlight-card .card__body { display: none; } /* "Moment N" captions were noise */
+.explore-neat .highlight-card::after {
+  content: "View photo"; position: absolute; left: .8rem; bottom: .8rem; padding: .3rem .7rem; border-radius: var(--radius-full);
+  font-family: var(--font-body); font-size: .68rem; letter-spacing:.02em; text-transform: capitalize; color: #fff;
+  background: rgba(20, 8, 50, .72); backdrop-filter: blur(6px); opacity: 0; transform: translateY(6px);
+  transition: opacity .3s, transform .3s var(--ease-standard); pointer-events: none;
+}
+.explore-neat .highlight-card:hover::after, .explore-neat .highlight-card:focus-visible::after { opacity: 1; transform: none; }
+.explore-neat .highlight-card.is-duplicate { display: none; }
+@media (max-width: 640px) { .explore-neat .highlights-grid { flex-direction: column; flex-wrap: nowrap; } .explore-neat .highlight-card { flex: none; width: 100%; } }
+
+/* ---- Recordings: a tidy video card, not a full-width slab ---------------- */
+.explore-neat .video-embed { max-width: none; overflow: hidden; border-radius: var(--radius-lg); }
+.explore-neat .video-embed figcaption { padding: .8rem 1.1rem; font-family: var(--font-body); font-size: var(--fs-small); color: var(--color-text-secondary); }
+
+/* ---- Hero stats: 4 equal boxes in one row, even gaps ---- */
+.explore-neat .chapter-hero__stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--g); max-width: 46rem; }
+.explore-neat .chapter-hero__stats li { min-width: 0; flex: none; }
+@media (max-width: 560px) {
+  .explore-neat .chapter-hero__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; }
+  .explore-neat .chapter-hero__stats li { min-width: 0; flex: none; }
+}
+

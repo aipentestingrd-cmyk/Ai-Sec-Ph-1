@@ -155,3 +155,12 @@ CISOs, executives, security leaders, AI professionals, security engineers, resea
 - Do NOT hardcode host-specific config into HTML/CSS/JS
 - Do NOT use AI-hype or fear-mongering copy
 - Do NOT say "users" or "leads" — say "members" or "practitioners"
+
+## Navbar & footer (shared on every page)
+
+- Single source: `js/site-chrome.js`. Every page has `<script src="js/site-chrome.js"></script>` in `<head>` and `<site-header></site-header>` / `<site-footer></site-footer>` where the bar and footer go.
+- To change a menu link, the Register Now URL, a social link, the tagline or any navbar/footer styling, edit `js/site-chrome.js` only (CONFIG at the top, STYLES below it). All pages update together.
+- They render in a Shadow DOM, so page CSS cannot change how they look. Do not add navbar/footer HTML or CSS to individual pages.
+- Theme toggle (key `ai-sec-theme`), hamburger menu and active-link highlighting are handled inside the same file. Pages that are not in the menu (e.g. Past Event pages) are mapped to their parent in `CONFIG.parentOf`.
+- New page checklist: add the script tag in `<head>`, add the two custom tags, done.
+

@@ -1,0 +1,13 @@
+/* One type system for every page:
+   Poppins = headings · Inter = body / UI · JetBrains Mono = tags & badges */
+:root{
+  --font-heading:"Poppins",sans-serif;
+  --font-body:"Inter",sans-serif;
+  --font-mono:"JetBrains Mono",monospace;
+}
+html,body{font-family:var(--font-body)}
+button,input,select,textarea,optgroup{font-family:inherit}
+h1,h2,h3,h4,h5,h6{font-family:var(--font-heading)}
+.footer__heading,footer h3{font-family:var(--font-heading)!important}
+/* same footer heading look on every page */
+.footer__heading{font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}

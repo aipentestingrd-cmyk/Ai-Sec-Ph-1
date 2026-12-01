@@ -1,0 +1,186 @@
+/* Hyderabad chapter — past events archive (scoped to .hyd-archive) */
+.hyd-archive{
+  --h-bg: var(--color-bg, #1a1a2e);
+  --h-card: var(--color-surface, #25244a);
+  --h-line: var(--color-border, #34335a);
+  --h-tx: var(--color-text, #f3f2fb);
+  --h-mut: var(--color-text-secondary, #a7a5c6);
+  --h-pu: var(--color-primary, #9930f6);
+  --h-pu2: var(--color-primary-hover, #b266f8);
+  --h-pu-deep: var(--brand-deep-purple, #6b1fcc);
+  color: var(--h-tx);
+  position: relative;
+}
+
+.hyd-archive *{ box-sizing: border-box; }
+
+.hyd-event{ position: relative; padding: 64px 0; border-top: 1px solid var(--h-line); scroll-margin-top: 150px; overflow: visible; clip-path: inset(0 -100vmax); }
+.hyd-event:nth-child(even){ background: var(--color-bg-alt, transparent); box-shadow: 0 0 0 100vmax var(--color-bg-alt, transparent); }
+.hyd-event::after{ content:""; position:absolute; inset:0 -100vmax; z-index:0; pointer-events:none; opacity:.5;
+  background-image: radial-gradient(color-mix(in srgb, var(--h-pu) 16%, transparent) 1px, transparent 1.2px); background-size:26px 26px;
+  -webkit-mask-image: linear-gradient(180deg,#000,transparent 40%,transparent 70%,#000); mask-image: linear-gradient(180deg,#000,transparent 40%,transparent 70%,#000); }
+.hyd-event:first-child{ border-top: 0; }
+.hyd-mark{
+  position: absolute; right: 0; top: 24px; z-index: 0; pointer-events: none;
+  font: 900 clamp(70px,14vw,170px)/1 Poppins, sans-serif; color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--h-pu) 28%, transparent); opacity: 1;
+}
+.hyd-event > *:not(.hyd-mark){ position: relative; z-index: 1; }
+
+.hyd-tag{ display:inline-block; font: 500 12px 'Inter', sans-serif; letter-spacing:.02em; text-transform: capitalize; padding:6px 14px; border-radius:99px; margin:0 8px 14px 0; }
+.hyd-tag--a{ border:1px solid var(--h-pu); color: var(--h-pu2); }
+.hyd-tag--b{ background: var(--color-section-tint, var(--h-card)); color: var(--h-mut); border:1px solid var(--h-line); }
+.hyd-event h2{ font: 800 clamp(28px,4.5vw,44px)/1.1 Poppins, sans-serif; letter-spacing:-.02em; margin:0; }
+.hyd-sub{ color: var(--h-mut); margin: 6px 0 0; }
+
+.hyd-cover{ margin-top: 28px; border-radius: var(--radius-lg,18px); overflow: hidden; border: 1px solid var(--h-pu); background: var(--h-card); box-shadow: 0 8px 24px -12px color-mix(in srgb, var(--h-pu) 30%, transparent); }
+.hyd-cover img{ display:block; width:100%; height:auto; cursor: zoom-in; transition: transform .6s; }
+.hyd-cover:hover img{ transform: scale(1.03); }
+
+.hyd-event h3.hyd-h3{
+  display:flex; align-items:center; gap:10px;
+  font: 700 19px/1.3 Poppins, sans-serif; margin: 44px 0 20px; padding-bottom: 10px; border-bottom: 1px solid var(--h-line); position:relative;
+}
+.hyd-h3::after{ content:""; position:absolute; left:0; bottom:-1px; height:3px; width:120px; border-radius:3px; background: linear-gradient(90deg, var(--h-pu), transparent); }
+.hyd-h3::before{ content:""; flex:none; width:10px; height:10px; border-radius:50%; background: var(--h-pu); box-shadow: 0 0 12px var(--h-pu); }
+
+/* Speakers / panel / mentors: always ONE neat row on desktop, equal-size cards, no ragged gaps */
+.hyd-grid{ display:flex; flex-wrap:nowrap; justify-content:stretch; align-items:stretch; gap:16px; }
+.hyd-grid > .hyd-card{ flex:1 1 0; min-width:0; }
+
+.hyd-card{
+  display:flex; flex-direction:column; align-items:center;
+  position:relative; overflow:hidden;
+  background: var(--h-card); border:1px solid color-mix(in srgb, var(--h-line) 55%, var(--h-pu) 20%); border-radius:var(--radius-lg, 18px); padding:28px 16px; text-align:center;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--brand-ink, #1a1a2e) 6%, transparent), 0 8px 24px -12px color-mix(in srgb, var(--h-pu) 18%, transparent);
+  transform: perspective(700px) rotateX(var(--rx,0)) rotateY(var(--ry,0)) translateY(var(--lift,0));
+  transition: transform .15s, border-color .3s, box-shadow .3s;
+}
+.hyd-card::before{ content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .3s;
+  background: radial-gradient(260px circle at var(--mx,50%) var(--my,0%), color-mix(in srgb, var(--h-pu) 22%, transparent), transparent 60%); }
+.hyd-card:hover{ --lift:-6px; border-color: var(--h-pu); box-shadow: var(--shadow-elevated, 0 12px 32px rgba(26,26,46,.2)); }
+.hyd-card:hover::before{ opacity:1; }
+.hyd-av{
+  position:relative; overflow:hidden; width:100px; height:100px; border-radius:50%; margin:0 auto 16px;
+  display:grid; place-items:center; font: 700 32px Poppins, sans-serif; color:#fff;
+  background: linear-gradient(135deg, var(--h-pu), var(--h-pu-deep));
+  box-shadow: 0 0 0 3px var(--h-card), 0 0 0 6px var(--h-pu); transition: transform .45s, box-shadow .45s;
+}
+.hyd-card:hover .hyd-av{ transform:scale(1.07); box-shadow: 0 0 0 3px var(--h-pu), 0 0 0 9px color-mix(in srgb, var(--h-pu) 20%, transparent); }
+.hyd-av img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.hyd-card h4{ font: 700 18px/1.3 Poppins, sans-serif; margin:0; min-height:2.6em; display:flex; align-items:center; justify-content:center; overflow-wrap:anywhere; }
+.hyd-role{
+  display:inline-block; font: 500 12px 'Inter', sans-serif; letter-spacing:.02em; text-transform: capitalize;
+  border:1px solid var(--h-pu); color: var(--h-pu2); border-radius:99px; padding:5px 12px; margin:12px 0;
+}
+.hyd-role--q{ border-color: var(--h-line); color: var(--h-mut); }
+.hyd-li{ display:block; color: var(--h-mut); font-size:14px; margin-top:auto; padding-top:4px; }
+.hyd-li b{ margin-right:6px; }
+.hyd-talk{ margin: 12px 0 0; font-size:14px; line-height:1.5; }
+.hyd-card .hyd-role{ margin:10px 0 12px; }
+.hyd-card .hyd-talk{ order:3; }
+.hyd-card .hyd-li{ order:4; }
+
+.hyd-photos{ display:grid; grid-template-columns: repeat(4, 1fr); gap:16px; align-items:stretch; }
+.hyd-photos figure{ display:flex; flex-direction:column; }
+.hyd-photos figure .hyd-box{ flex:1; display:flex; align-items:center; }
+.hyd-photos figure{ margin:0; background: var(--h-card); border:1px solid color-mix(in srgb, var(--h-line) 55%, var(--h-pu) 20%); border-radius:var(--radius-lg,14px); padding:8px; box-shadow: 0 8px 24px -12px color-mix(in srgb, var(--h-pu) 18%, transparent); transition: transform .35s, box-shadow .35s; }
+.hyd-photos figure:hover{ transform:translateY(-4px); box-shadow: var(--shadow-elevated, 0 12px 32px rgba(26,26,46,.2)); }
+.hyd-photos .hyd-box{ border-radius:8px; overflow:hidden; background: var(--h-card); }
+.hyd-photos figure .hyd-box{ flex:none; aspect-ratio:1 / 1; }
+.hyd-photos .hyd-box{ position:relative; isolation:isolate; }
+.hyd-photos img{ position:relative; z-index:1; display:block; width:100%; height:100%; object-fit:contain; cursor: zoom-in; transition: transform .6s; }
+.hyd-photos figure:hover img{ transform: scale(1.05); }
+.hyd-photos figcaption{ font-size:12px; color: var(--h-mut); padding: 6px 4px 0; }
+
+.hyd-vid{ border:1px solid var(--h-pu); border-radius:18px; overflow:hidden; background: var(--h-card); }
+.hyd-vid a{ display:block; }
+.hyd-vid img{ display:block; width:100%; }
+.hyd-vid p{ padding:16px 22px; color: var(--h-mut); margin:0; }
+
+.hyd-reveal{ opacity:0; transform: translateY(28px); transition: opacity .6s, transform .6s; }
+.hyd-reveal.in{ opacity:1; transform:none; }
+.hyd-card.hyd-reveal.in{ transition: opacity .6s, transform .15s, border-color .2s; }
+
+#hyd-lb{ position:fixed; inset:0; background:#000d; display:none; place-items:center; z-index:1000; cursor:zoom-out; padding:20px; }
+#hyd-lb.on{ display:grid; }
+#hyd-lb img{ max-width:100%; max-height:92vh; border-radius:12px; }
+
+@media (prefers-reduced-motion: reduce){
+  .hyd-reveal{ opacity:1; transform:none; transition:none; }
+  .hyd-card{ transform:none; }
+  .hyd-cover img, .hyd-photos img{ transition:none; }
+}
+
+/* Shared by the Chennai archive */
+a.hyd-li{ transition: color .2s; }
+a.hyd-li:hover{ color: var(--h-pu2); }
+
+/* Responsive: stay in ONE full-width row as long as possible, compact the cards instead of wrapping */
+@media (max-width: 1023px){
+  .hyd-grid{ gap:10px; }
+  .hyd-card{ padding:20px 8px; border-radius:14px; }
+  .hyd-av{ width:72px; height:72px; font-size:24px; margin-bottom:12px; }
+  .hyd-card h4{ font-size:14px; }
+  .hyd-role{ font-size:10px; letter-spacing:.02em; padding:4px 8px; }
+  .hyd-talk{ font-size:12px; }
+  .hyd-photos{ gap:10px; }
+}
+/* Phones: 2-column grid, a lone last card spans the full width so no empty slot is left */
+@media (max-width: 639px){
+  .hyd-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .hyd-grid > .hyd-card:last-child:nth-child(odd){ grid-column:1 / -1; }
+  .hyd-photos{ grid-template-columns:1fr 1fr; }
+}
+
+html:has(.hyd-archive), body:has(.hyd-archive){ overflow-x: clip; }
+
+/* Chennai: 3 square photos (the group photo is already the cover) - one row, all the same square size, full photo, no bars */
+.hyd-photos.hyd-photos--3{ grid-template-columns: repeat(3, minmax(0,1fr)); }
+.hyd-photos.hyd-photos--3 figure .hyd-box{ aspect-ratio: 1 / 1; }
+@media (max-width: 640px){ .hyd-photos.hyd-photos--3{ grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; } .hyd-photos.hyd-photos--3 figure{ padding: 5px; } }
+
+
+/* Hyderabad: Highlight 1 (wide group photo) is a full-width banner at its own shape, edge to edge, no empty space;
+   Highlights 2-4 sit below in three equal frames */
+.hyd-photos:not(.hyd-photos--3){ grid-template-columns: repeat(3, minmax(0,1fr)); }
+.hyd-photos:not(.hyd-photos--3) figure:first-child{ grid-column: 1 / -1; }
+.hyd-photos:not(.hyd-photos--3) figure:first-child .hyd-box{ aspect-ratio: auto; }
+.hyd-photos:not(.hyd-photos--3) figure:first-child img{ height: auto; }
+@media (max-width: 639px){ .hyd-photos:not(.hyd-photos--3){ grid-template-columns: 1fr 1fr; } }
+
+/* ---- Bangalore-style card effects: "View photo" pill, lift + zoom, viewer cursor ---- */
+.hyd-photos figure, .hyd-cover{ position:relative; cursor: zoom-in; }
+.hyd-photos figure::after, .hyd-cover::after{
+  content:"View photo"; position:absolute; left:.8rem; bottom:.8rem; z-index:3; padding:.3rem .7rem; border-radius:999px;
+  font-size:.68rem; letter-spacing:.02em; color:#fff; background:rgba(20,8,50,.72);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  opacity:0; transform: translateY(6px); transition: opacity .3s, transform .3s; pointer-events:none;
+}
+.hyd-photos figure:hover::after, .hyd-cover:hover::after{ opacity:1; transform:none; }
+.hyd-cover{ transition: transform .35s, box-shadow .35s; }
+.hyd-cover:hover{ transform: translateY(-4px); box-shadow: var(--shadow-elevated, 0 12px 32px rgba(26,26,46,.2)); }
+@media (hover:none){ .hyd-photos figure::after, .hyd-cover::after{ display:none; } }
+
+/* ---- Photos keep their OWN shape (--r = width/height): full image, no empty bars, no crop. ---- */
+.hyd-photos, .hyd-photos:not(.hyd-photos--3){ display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-start; gap:16px; }
+.hyd-photos figure, .hyd-photos.hyd-photos--3 figure{
+  padding:0; overflow:hidden; display:block; margin:0;
+  flex: var(--r,1) 1 calc(var(--r,1) * 200px); min-width:0; max-width: calc(var(--r,1) * 420px);
+}
+.hyd-photos figure .hyd-box, .hyd-photos.hyd-photos--3 figure .hyd-box{
+  flex:none; display:block; aspect-ratio: var(--r,1); border-radius:0; background:none; width:100%;
+}
+.hyd-photos img{ object-fit:cover; width:100%; height:100%; }
+/* first photo = wide banner on its own row (never taller than ~560px) */
+.hyd-photos:not(.hyd-photos--3) figure:first-child{
+  flex: 0 1 calc(var(--r,1) * 560px); max-width: calc(var(--r,1) * 560px); grid-column:auto;
+}
+.hyd-photos .hyd-break{ flex: 0 0 100%; width:100%; height:0; margin:0; padding:0; border:0; }
+.hyd-photos--3 .hyd-break{ display:none; }
+@media (max-width:640px){
+  .hyd-photos, .hyd-photos:not(.hyd-photos--3), .hyd-photos.hyd-photos--3{ flex-direction:column; flex-wrap:nowrap; align-items:stretch; gap:12px; }
+  .hyd-photos figure, .hyd-photos figure:first-child{ flex:none; width:100%; max-width:100%; }
+  .hyd-photos:not(.hyd-photos--3) figure:first-child{ flex:none; width:100%; max-width:100%; }
+  .hyd-photos .hyd-break{ display:none; }
+}

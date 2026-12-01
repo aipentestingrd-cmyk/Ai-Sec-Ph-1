@@ -1,0 +1,103 @@
+/* ==========================================================================
+   Top announcement ticker (index.html) — glass bar, endless right-to-left loop
+   Edit the message in index.html (.ticker__item). Keep both .ticker__group
+   blocks identical so the loop stays seamless.
+   Tweak: --ticker-speed (smaller = faster), --ticker-h (bar height).
+   ========================================================================== */
+:root { --ticker-h: 42px; --ticker-speed: 45s; }
+
+.ticker {
+  position: sticky;           /* stays pinned at the very top while scrolling */
+  top: 0;
+  z-index: 102;
+  height: var(--ticker-h);
+  overflow: hidden;
+  color: #fff;
+  font-family: var(--font-body, "Inter", sans-serif);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: .01em;
+  /* glass */
+  background: linear-gradient(90deg, rgba(153,48,246,.62), rgba(120,50,230,.46) 50%, rgba(153,48,246,.62));
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border-bottom: 1px solid rgba(255,255,255,.16);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22);
+}
+
+.ticker__track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  align-items: center;
+  animation: ticker-scroll var(--ticker-speed) linear infinite;
+  will-change: transform;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%);
+}
+.ticker:hover .ticker__track { animation-play-state: paused; }
+.ticker__group { display: flex; flex-shrink: 0; align-items: center; }
+
+/* one announcement = chip + details, separated by small dots */
+.ticker__item {
+  display: inline-flex; align-items: center; gap: 14px;
+  white-space: nowrap;
+  padding-inline: 28px;
+  position: relative;
+}
+.ticker__item::after {              /* divider between repeated announcements */
+  content: ""; position: absolute; right: -1px; top: 50%;
+  width: 1px; height: 16px; transform: translateY(-50%);
+  background: rgba(255,255,255,.28);
+}
+.ticker__chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px; border-radius: 999px;
+  background: rgba(255,255,255,.95); color: #6b1fcc;
+  font-weight: 800; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase;
+}
+.ticker__chip::before {             /* live pulse dot */
+  content: ""; width: 6px; height: 6px; border-radius: 50%;
+  background: #9930f6; box-shadow: 0 0 0 0 rgba(153,48,246,.6);
+  animation: ticker-pulse 1.8s ease-out infinite;
+}
+.ticker__item b { font-weight: 700; }
+.ticker__dot { width: 3px; height: 3px; border-radius: 50%; background: rgba(255,255,255,.55); flex-shrink: 0; }
+.ticker__soon {
+  padding: 3px 12px; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.55); background: rgba(255,255,255,.14);
+  font-weight: 700; letter-spacing: .01em;
+}
+.ticker__cta {
+  color: #fff; font-weight: 700; text-decoration: none;
+  border-bottom: 1px solid rgba(255,255,255,.55); padding-bottom: 1px;
+  transition: border-color .15s, opacity .15s;
+}
+.ticker__cta:hover { border-bottom-color: #fff; opacity: .9; }
+.ticker__cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 3px; }
+
+@keyframes ticker-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes ticker-pulse  { 70% { box-shadow: 0 0 0 7px rgba(153,48,246,0); } 100% { box-shadow: 0 0 0 0 rgba(153,48,246,0); } }
+
+@media (max-width: 600px) {
+  :root { --ticker-h: 38px; --ticker-speed: 38s; }
+  .ticker { font-size: 12.5px; }
+  .ticker__item { gap: 10px; padding-inline: 20px; }
+}
+
+/* Reduced motion: static, centred, wraps */
+@media (prefers-reduced-motion: reduce) {
+  .ticker { height: auto; padding: 8px 16px; }
+  .ticker__track { animation: none; width: auto; justify-content: center; -webkit-mask-image: none; mask-image: none; }
+  .ticker__group[aria-hidden="true"], .ticker__group > .ticker__item:nth-child(n+2) { display: none; }
+  .ticker__item { white-space: normal; flex-wrap: wrap; justify-content: center; padding: 0; }
+  .ticker__item::after, .ticker__chip::before { display: none; }
+}
+
+/* keep the hero fitting one screen with the ticker above the navbar */
+main .hero { min-height: calc(100svh - var(--nav-h) - var(--ticker-h)); }
+@media (prefers-reduced-motion: reduce) { main .hero { min-height: calc(100svh - var(--nav-h) - 40px); } }
+
+/* Navbar sticks right under the pinned ticker (--ticker-h is measured by a tiny script in index.html) */
+site-header { top: var(--ticker-h, 0px); }
+.tickets, main #events.tickets { scroll-margin-top: calc(var(--nav-h, 80px) + var(--ticker-h, 0px)); }
